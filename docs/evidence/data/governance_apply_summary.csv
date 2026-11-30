@@ -1,0 +1,21 @@
+purpose,result,count
+PII column comment,APPLIED,4
+PII column tag,APPLIED,4
+agent: own logs only,FAILED,3
+agent: read-only table,FAILED,20
+agent: schema,FAILED,6
+analysts: data products,FAILED,2
+analysts: policies (secure view),FAILED,2
+catalog access,FAILED,4
+clearance function,APPLIED,1
+column mask,APPLIED,2
+engineers: pipeline,FAILED,9
+engineers: raw files,FAILED,1
+mask function,APPLIED,1
+ownership+classification tags,APPLIED,32
+pseudonymous ID tag,APPLIED,6
+retention 7y,APPLIED,7
+reviewers: evidence files,FAILED,1
+reviewers: policies,FAILED,2
+reviewers: review,FAILED,3
+secure view,APPLIED,1
