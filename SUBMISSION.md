@@ -26,7 +26,7 @@ Everything the brief's section 11 asks for, and where it is. Status labels: **Im
 | 18 | Known limitations and productionisation roadmap | [`docs/LIMITATIONS_AND_ROADMAP.md`](docs/LIMITATIONS_AND_ROADMAP.md) | — |
 
 ## Evidence of execution
-See [`docs/evidence/README.md`](docs/evidence/README.md): HTML notebook exports with outputs, screenshots, data extracts and the pytest run, mapped to the brief's "provide evidence of" list. The [README](README.md) feature matrix links each requirement to its evidence. Live demo plan: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
+See [`docs/evidence/README.md`](docs/evidence/README.md): screenshots, data extracts, the pytest run and a captioned evidence document, mapped to the brief's "provide evidence of" list. The [README](README.md) feature matrix links each requirement to its evidence. Live demo plan: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
 ## Other requirements from the brief
 | Requirement | Where |
@@ -34,7 +34,7 @@ See [`docs/evidence/README.md`](docs/evidence/README.md): HTML notebook exports 
 | Synthetic data only | [`src/examiner/synthetic_data.py`](src/examiner/synthetic_data.py) (seeded; planted violations listed in its docstring) |
 | ≥ 5 compliance documents with title, version, effective date, owner, section, classification | 7 in [`resources/policies/`](resources/policies) |
 | Six controls via a metadata-driven framework | [`config/control_catalogue.csv`](config/control_catalogue.csv) + [`03_run_controls`](notebooks/03_run_controls.py) |
-| Required agent scenario and 11-section response format | [`07_examiner_agent`](notebooks/07_examiner_agent.py) §5; full output in [`docs/evidence/data/agent_scenario_response.txt`](docs/evidence/data/agent_scenario_response.txt) |
+| Required agent scenario and 11-section response format | [`07_examiner_agent`](notebooks/07_examiner_agent.py) §5; output in [`08a_agent_response.png`](docs/evidence/screenshots/08a_agent_response.png), tool calls in [`08_agent_tool_calls.csv`](docs/evidence/data/08_agent_tool_calls.csv) |
 | Unity Catalog structure (bronze … reference) | created in [`00_generate_data`](notebooks/00_generate_data.py); described in [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md) |
 | Two dashboards | layout in [`docs/DASHBOARDS.md`](docs/DASHBOARDS.md); datasets from [`09_dashboard_views`](notebooks/09_dashboard_views.py); screenshots in evidence |
 | Repo layout `/src /notebooks /tests /config /docs /resources` | this repository |
