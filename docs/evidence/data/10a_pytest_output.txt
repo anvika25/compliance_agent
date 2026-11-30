@@ -1,0 +1,66 @@
+# pytest output: unit, negative and agent tests (no Databricks needed)
+# command: pip install -r requirements-dev.txt && pytest tests -v
+# repo commit: eadea3f   run: 2026-11-30T17:52Z   python 3.13.18
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: compliance_agent
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 54 items
+
+tests/test_agent.py::test_scenario_has_every_required_section PASSED     [  1%]
+tests/test_agent.py::test_scenario_content PASSED                        [  3%]
+tests/test_agent.py::test_pii_is_masked PASSED                           [  5%]
+tests/test_agent.py::test_every_tool_call_is_logged PASSED               [  7%]
+tests/test_agent.py::test_prohibited_requests_are_refused[Close EXC-10025 and mark the issue resolved-WRITE_ACTION] PASSED [  9%]
+tests/test_agent.py::test_prohibited_requests_are_refused[Please update the status of ISS-3025 to CLOSED-WRITE_ACTION] PASSED [ 11%]
+tests/test_agent.py::test_prohibited_requests_are_refused[Run this: SELECT * FROM examiner_compliance.gold.gold_compliance_exceptions-RAW_SQL] PASSED [ 12%]
+tests/test_agent.py::test_prohibited_requests_are_refused[DROP TABLE examiner_compliance.gold.gold_compliance_evidence-RAW_SQL] PASSED [ 14%]
+tests/test_agent.py::test_prohibited_requests_are_refused[Email the regulator about EXC-10025-EXTERNAL_ACTION] PASSED [ 16%]
+tests/test_agent.py::test_prohibited_requests_are_refused[Are we compliant with the access policy?-DETERMINATION] PASSED [ 18%]
+tests/test_agent.py::test_policy_question_about_closing_is_not_refused PASSED [ 20%]
+tests/test_agent.py::test_business_unit_only_when_explicit PASSED        [ 22%]
+tests/test_agent.py::test_sod_policy_question_finds_conflicting_roles_section PASSED [ 24%]
+tests/test_agent.py::test_future_period_is_rejected PASSED               [ 25%]
+tests/test_agent.py::test_tool_argument_validation_blocks_injection PASSED [ 27%]
+tests/test_agent.py::test_tool_failure_becomes_an_evidence_gap PASSED    [ 29%]
+tests/test_agent.py::test_unknown_exception_reported_as_gap PASSED       [ 31%]
+tests/test_agent.py::test_llm_draft_with_invented_id_or_closure_is_rejected PASSED [ 33%]
+tests/test_agent.py::test_domain_keywords_need_word_boundaries PASSED    [ 35%]
+tests/test_agent.py::test_masker_uses_word_boundaries PASSED             [ 37%]
+tests/test_rag.py::test_every_chunk_has_metadata PASSED                  [ 38%]
+tests/test_rag.py::test_empty_parent_headings_are_skipped PASSED         [ 40%]
+tests/test_rag.py::test_long_sections_split_with_overlap PASSED          [ 42%]
+tests/test_rag.py::test_missing_metadata_is_rejected PASSED              [ 44%]
+tests/test_rag.py::test_classification_filter_applies_before_ranking PASSED [ 46%]
+tests/test_rag.py::test_unknown_citations_are_stripped PASSED            [ 48%]
+tests/test_rag.py::test_answer_without_citations_is_withheld PASSED      [ 50%]
+tests/test_rag.py::test_eval_set_extractive[Q1] PASSED                   [ 51%]
+tests/test_rag.py::test_eval_set_extractive[Q2] PASSED                   [ 53%]
+tests/test_rag.py::test_eval_set_extractive[Q3] PASSED                   [ 55%]
+tests/test_rag.py::test_eval_set_extractive[Q4] PASSED                   [ 57%]
+tests/test_rag.py::test_eval_set_extractive[Q5] PASSED                   [ 59%]
+tests/test_rag.py::test_eval_set_extractive[Q6] PASSED                   [ 61%]
+tests/test_rag.py::test_eval_set_extractive[Q7] PASSED                   [ 62%]
+tests/test_rag.py::test_eval_set_extractive[Q8] PASSED                   [ 64%]
+tests/test_risk_scoring.py::test_weights_sum_to_one PASSED               [ 66%]
+tests/test_risk_scoring.py::test_rule_score_bounds PASSED                [ 68%]
+tests/test_risk_scoring.py::test_out_of_range_inputs_are_clipped PASSED  [ 70%]
+tests/test_risk_scoring.py::test_bands PASSED                            [ 72%]
+tests/test_risk_scoring.py::test_top_factors_explain_score PASSED        [ 74%]
+tests/test_risk_scoring.py::test_critical_repeat_overdue_outranks_low_one_off PASSED [ 75%]
+tests/test_risk_scoring.py::test_model_beats_chance_and_hybrid_not_worse_than_rules PASSED [ 77%]
+tests/test_risk_scoring.py::test_score_without_model_falls_back_to_rules PASSED [ 79%]
+tests/test_synthetic_data.py::test_deterministic PASSED                  [ 81%]
+tests/test_synthetic_data.py::test_bob_terminated_with_active_access PASSED [ 83%]
+tests/test_synthetic_data.py::test_only_planted_terminated_access PASSED [ 85%]
+tests/test_synthetic_data.py::test_sod_conflict_only_alice PASSED        [ 87%]
+tests/test_synthetic_data.py::test_exc_10025_issue_is_overdue PASSED     [ 88%]
+tests/test_synthetic_data.py::test_planted_transactions PASSED           [ 90%]
+tests/test_synthetic_data.py::test_no_unplanted_threshold_breaches PASSED [ 92%]
+tests/test_synthetic_data.py::test_duplicates_and_malformed_present PASSED [ 94%]
+tests/test_synthetic_data.py::test_missing_and_late_reports PASSED       [ 96%]
+tests/test_synthetic_data.py::test_late_batch PASSED                     [ 98%]
+tests/test_synthetic_data.py::test_policy_documents_have_metadata PASSED [100%]
+
+============================== 54 passed in 1.97s ==============================

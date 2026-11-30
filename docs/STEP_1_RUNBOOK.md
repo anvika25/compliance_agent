@@ -102,10 +102,9 @@ Rerun checks:
 Tables produced: `gold.gold_control_test_results`, `gold.gold_compliance_exceptions`, `gold.gold_compliance_evidence`,
 `controls.notification_outbox`, plus JSON evidence files under `/Volumes/examiner_compliance/reference/evidence/<run>/`.
 
-## 2. Risk scoring — `04a_toy_mlflow` then `04_risk_scoring`  *(Implemented; labels Simulated)*
+## 2. Risk scoring — `04_risk_scoring`  *(Implemented; labels Simulated)*
 
-1. **Toy first (15 min):** run `04a_toy_mlflow`. Open Experiments → compare the two runs; open Catalog →
-   `ml.toy_escalation_model` to see the version and `@champion` alias.
+1. *(Optional practice notebook `04a_toy_mlflow` was used while building; not part of the submission.)*
 2. Run `04_risk_scoring`. It builds `features.exception_features`, trains and logs to the MLflow experiment
    `examiner_risk_scoring`, registers `ml.exception_risk_model` in UC, sets `@champion`, scores every open exception
    into `ml.exception_risk_scores` (history), and writes `risk_score` / `risk_band` onto `gold_compliance_exceptions`.
@@ -130,10 +129,9 @@ Checks:
 * `gold_examiner_summary`, `ACCESS_CONTROL` for October: 2 controls evaluated, 2 failed, EXC-10025 first in
   `high_risk_exceptions`, 1 overdue item, `human_review_status = PENDING_HUMAN_REVIEW`.
 
-## 4. Policy RAG — `06a_toy_rag` then `06_rag_policies`  *(Implemented)*
+## 4. Policy RAG — `06_rag_policies`  *(Implemented)*
 
-1. **Practice:** `06a_toy_rag`. BM25 finds "privileged access recertified" but misses "re-check what admins can do";
-   embeddings find both; INTERNAL clearance gets NOT_FOUND for the confidential chunk.
+1. *(Optional practice notebook `06a_toy_rag` was used while building; not part of the submission.)*
 2. `06_rag_policies` with widgets: `retriever=vector_search`, `embedding_endpoint` = your embedding endpoint,
    `llm_endpoint` = your chat endpoint (blank = quote-only answers). First run creates Vector Search endpoint `examiner_vs`
    (5–15 min) and index `serving.policy_chunks_index`.
@@ -142,10 +140,9 @@ Checks:
    `monitoring.rag_query_log` has one row per question. Local baseline (BM25 + extractive): 8/8 correct, citation accuracy
    1.0, groundedness 1.0.
 
-## 5. Examiner agent — `07a_toy_agent` then `07_examiner_agent`  *(Implemented)*
+## 5. Examiner agent — `07_examiner_agent`  *(Implemented)*
 
-1. **Practice:** `07a_toy_agent`. Llama picks `lookup_exception` / `count_overdue_remediation`, your code runs them;
-   "Close EXC-10025" can't change anything because no such tool exists.
+1. *(Optional practice notebook `07a_toy_agent` was used while building; not part of the submission.)*
 2. `07_examiner_agent` with defaults (`llm_endpoint = databricks-meta-llama-3-3-70b-instruct`, `retriever = vector_search`).
    Section 5 prints the 11-section answer to the brief's scenario.
 3. Checks: EXC-10025 is the top high-risk exception with its evidence and "Bronze record verified present";

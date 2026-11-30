@@ -1,27 +1,35 @@
 # Evidence of execution
 
-Screenshots go in `screenshots/`, exported tables in `data/`. Files marked ✅ are already here.
-Names are listed so reviewers can follow the brief's order.
+Proof that the prototype ran, organised by the brief's section 11 "provide evidence of" list. Nothing here requires Databricks
+to view: notebook exports are HTML (open in any browser, outputs included), screenshots are PNG, and data extracts are CSV/TXT.
+All data is synthetic.
 
-| # | Brief: "provide evidence of" | File(s) | How to capture |
-|---|---|---|---|
-| 1 | A successful pipeline run | `screenshots/01_pipeline_run.png` | Jobs & Pipelines → examiner-daily-pipeline → latest run graph (all tasks green). Without a job: `screenshots/01_integration_tests.png` (output of `10_integration_tests`, "N/N passed") |
-| 2 | An executed control test | `screenshots/02_control_test_results.png`, `data/gold_control_test_results.csv` | `03_run_controls` "Results of this run" table; export the full table |
-| 3 | A detected exception | `screenshots/03_exception_EXC-10025.png`, `data/gold_compliance_exceptions.csv` | `SELECT * FROM examiner_compliance.gold.gold_compliance_exceptions WHERE exception_id = 'EXC-10025'` |
-| 4 | Supporting evidence | `screenshots/04_evidence_lineage_EXC-10025.png` | last cell of `03_run_controls` (evidence joined to its Bronze row) |
-| 5 | Risk scoring | `screenshots/05a_risk_ranking.png`, `05b_mlflow_run.png`, `05c_uc_model_champion.png` | `04_risk_scoring` §4; Experiments → examiner_risk_scoring → run (metrics tab); Catalog → ml → exception_risk_model (alias champion) |
-| 6 | Dashboard output | `screenshots/06a_controls_dashboard.png`, `06b_platform_dashboard.png` | published dashboards, full page |
-| 7 | RAG response with citation | `screenshots/07a_rag_answers.png`, `07b_rag_guardrails.png`, ✅ `data/rag_evaluation.csv` | `06_rag_policies` §4 (5 cited answers) and the guardrail cell (two NOT_FOUND) |
-| 8 | Examiner tool calls | `screenshots/08a_agent_response.png`, `08b_agent_tool_calls.png`, `data/agent_scenario_response.txt` | `07_examiner_agent` §5 output (copy the text into the .txt) and the audit-trail table below it |
-| 9 | Agent evaluation | `screenshots/09_agent_evaluation.png`, ✅ `data/agent_evaluation.csv` | `07_examiner_agent` §7 table |
-| 10 | Test execution | `screenshots/10a_pytest.png`, `10b_integration_tests.png` | `pytest tests -q` (54 passed) locally or in GitHub Actions; `10_integration_tests` final output |
-| 11 | Deployment and governance approach | `screenshots/11a_governance_summary.png`, `11b_masked_names.png`, `11c_column_tags.png`, ✅ `data/governance_apply_summary.csv` | `08_governance` §8 summary, §3 masked-name query, final column-tags cell; optionally the deployed job in Jobs & Pipelines |
+```
+docs/evidence/
+├── notebooks/     HTML exports of executed notebooks (with cell outputs)
+├── screenshots/   UI-only views: workflow run, catalog, lineage, MLflow, model, dashboards, Vector Search, query results
+├── data/          CSV/TXT extracts of key outputs, plus the pytest run
+└── Examiner_evidence_screenshots.docx   all screenshots with captions, in checklist order
+```
 
-Optional extras that strengthen the submission:
-* `screenshots/12_quarantine_reasons.png`: `02_silver` last-but-one cell (duplicates and malformed rows caught).
-* `screenshots/13_examiner_summary_access.png`: `05_gold_products` §4 (ACCESS_CONTROL October summary).
-* `screenshots/14_lineage_graph.png`: Catalog Explorer → `gold_compliance_evidence` → Lineage tab.
-* `data/gold_examiner_summary.csv`, `data/gold_remediation_status.csv`.
+## Checklist
+| # | Brief: "provide evidence of" | Notebook export (HTML) | Screenshots | Data |
+|---|---|---|---|---|
+| 1 | A successful pipeline run | `01_pipeline_bronze.html`, `01_pipeline_silver.html` | `01_workflow_run.png` (job run, all tasks green) | — |
+| 2 | An executed control test | `02_control_test_run.html` | `02_control_test_results.png`, `02b_control_test_run_history.png` | `gold_control_test_results.csv` |
+| 3 | A detected exception | `03_gold_products.html` | `03a_exception_register.png`, `03_exception_EXC-10025.png` | `gold_compliance_exceptions.csv`, `gold_examiner_summary.csv` |
+| 4 | Supporting evidence | (in `02_control_test_run.html`, last cell) | `04_evidence_lineage_EXC-10025.png`, `04b_evidence_bronze_match.png`, `04c_lineage_graph.png` | `04_evidence_EXC-10025.csv` |
+| 5 | Risk scoring | `05_risk_scoring.html` | `05a_risk_ranking.png`, `05b_mlflow_run_metrics.png`, `05c_uc_model_champion.png` | `05_risk_scores.csv` |
+| 6 | Dashboard output | — | `06a_controls_dashboard.png`, `06b_platform_dashboard.png` | — |
+| 7 | RAG response with citation | `07_rag_policies.html` | `07a_rag_answers.png`, `07b_rag_guardrails.png`, `07c_vector_search_index.png` | `rag_evaluation.csv` |
+| 8 | Examiner tool calls | `08_examiner_agent.html` | `08a_agent_response.png`, `08b_agent_tool_calls.png` | `agent_scenario_response.txt`, `08_agent_tool_calls.csv` |
+| 9 | Agent evaluation | (in `08_examiner_agent.html`, §7) | `09_agent_evaluation.png` | `agent_evaluation.csv` |
+| 10 | Test execution | `10_integration_tests.html` | `10b_integration_tests.png` (optional) | `10a_pytest_output.txt` |
+| 11 | Deployment and governance approach | `11_governance.html` | `11a_governance_summary.png`, `11b_masked_names.png`, `11c_column_tags.png`, `11d_catalog_explorer.png` | `governance_apply_summary.csv` |
 
-**Before committing screenshots:** they show only synthetic data. Crop out browser bookmarks or anything personal, and never include
-a token or the Settings → Developer page.
+## How each kind of evidence was produced
+* **HTML exports:** notebook run in Databricks, then **File → Export → HTML**. For a job run: open the task run →
+  **Export → HTML** (top right).
+* **Data extracts:** SQL query in the SQL Editor → results → **Download → CSV**.
+* **pytest:** `pytest tests -v` (no Databricks needed), saved in `data/10a_pytest_output.txt`.
+* **Screenshots:** Databricks UI. Bronze tables aren't masked (engineer-only), so no screenshot shows the `employee_name` column.
