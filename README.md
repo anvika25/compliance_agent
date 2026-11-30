@@ -4,6 +4,8 @@ Examiner turns raw compliance data into governed control results, traceable evid
 policy-cited answers and a read-only review agent. **It is decision support:** it never closes issues, never makes final
 regulatory determinations, and everything it produces is marked for human review.
 
+**Reviewers: see [SUBMISSION.md](SUBMISSION.md) for every deliverable and evidence file.**
+
 Start with **[docs/INTERVIEW_CHECKLIST.md](docs/INTERVIEW_CHECKLIST.md)** (what to show) and
 **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** (how it fits together). Step-by-step run instructions and expected results:
 **[docs/STEP_1_RUNBOOK.md](docs/STEP_1_RUNBOOK.md)**.
